@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHERA | Arquitectura Sostenible y de Vanguardia</title>
+    
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* VARIABLES Y CONFIGURACIÓN BÁSICA */
+        :root {
+            --bg-dark: #0b0f17;
+            --bg-card: #141b2b;
+            --primary: #c5a880; /* Dorado sutil */
+            --primary-light: #dfc8a5;
+            --accent: #10b981; /* Verde esmeralda */
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: rgba(255, 255, 255, 0.07);
+            
+            /* Curvas de transición premium y corporativas */
+            --ease-premium: cubic-bezier(0.16, 1, 0.3, 1); /* Desaceleración fluida de alta gama */
+            --transition-smooth: all 0.6s var(--ease-premium);
+            
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* RESETEO BÁSICO */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img, video {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* SCROLLBAR PERSONALIZADO */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* CONTENEDORES Y ESPACIADOS RESPONSIVOS */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: clamp(1.25rem, 5vw, 2.5rem);
+            padding-right: clamp(1.25rem, 5vw, 2.5rem);
+        }
+
+        .section-padding {
+            padding-top: clamp(4rem, 8vw, 8rem);
+            padding-bottom: clamp(4rem, 8vw, 8rem);
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--text-light);
+        }
+
+        .section-title span {
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: block;
+            font-weight: 600;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.1rem 2.2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border-color: var(--text-light);
+            color: var(--text-light);
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-light);
+            color: var(--bg-dark);
+            transform: translateY(-2px);
+        }
+
+        /* EFECTO REVEAL Y SECUENCIACIÓN (STAGGER) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s var(--ease-premium), transform 1.2s var(--ease-premium);
+            will-change: transform, opacity;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Elementos secundarios que cargan de forma escalonada */
+        .reveal-child {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 1s var(--ease-premium), transform 1s var(--ease-premium);
+            will-change: transform, opacity;
+        }
+
+        .reveal.active .reveal-child {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Delays calculados para la carga progresiva */
+        .reveal.active .reveal-child:nth-child(1) { transition-delay: 0.1s; }
+        .reveal.active .reveal-child:nth-child(2) { transition-delay: 0.2s; }
+        .reveal.active .reveal-child:nth-child(3) { transition-delay: 0.3s; }
+        .reveal.active .reveal-child:nth-child(4) { transition-delay: 0.4s; }
+        .reveal.active .reveal-child:nth-child(5) { transition-delay: 0.5s; }
+
+        /* HEADER & NAVEGACIÓN */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            transition: padding 0.5s var(--ease-premium), background-color 0.5s var(--ease-premium), border-color 0.5s var(--ease-premium);
+            padding: 1.8rem 0;
+        }
+
+        header.scrolled {
+            background-color: rgba(11, 15, 23, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.2rem 0;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: clamp(1.6rem, 4vw, 2rem);
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-light);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.2rem;
+        }
+
+        .nav-link {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--primary);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 110;
+            padding: 0.5rem;
+        }
+
+        .burger div {
+            width: 26px;
+            height: 2px;
+            background-color: var(--text-light);
+            margin: 6px 0;
+            transition: var(--transition-smooth);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            min-height: 650px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(rgba(11, 15, 23, 0.6), rgba(11, 15, 23, 0.9)), 
+                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            transform: scale(1.05);
+            animation: slowZoom 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            z-index: 2;
+        }
+
+        /* Animación de entrada inicial en carga de página */
+        @keyframes heroFadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.4rem, 6.5vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 1.8rem;
+            letter-spacing: -0.5px;
+            animation: heroFadeInUp 1.4s var(--ease-premium) forwards;
+        }
+
+        .hero-title span {
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        .hero-text {
+            font-size: clamp(1rem, 2.5vw, 1.15rem);
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            animation: heroFadeInUp 1.4s var(--ease-premium) 0.2s forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: heroFadeInUp 1.4s var(--ease-premium) 0.4s forwards;
+        }
+
+        /* SECCIÓN MÉTRICAS */
+        .metrics {
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: clamp(3.5rem, 6vw, 5rem) 0;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: clamp(2.5rem, 5vw, 4rem);
+            text-align: center;
+        }
+
+        .metric-item h3 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.8rem, 5vw, 3.8rem);
+            font-weight: 400;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-item p {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* FILOSOFÍA */
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+            gap: clamp(2.5rem, 6vw, 5rem);
+            align-items: center;
+        }
+
+        .philosophy-image-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Borde decorativo responsivo */
+        .philosophy-image-container::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--primary);
+            z-index: -1;
+            transition: var(--transition-smooth);
+        }
+
+        .philosophy-image-container:hover::before {
+            transform: translate(8px, 8px);
+        }
+
+        .philosophy-img {
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            transform: scale(1.05);
+            opacity: 0;
+            transition: transform 1.6s var(--ease-premium), opacity 1.6s var(--ease-premium);
+        }
+
+        .reveal.active .philosophy-img {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .philosophy-text-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.8rem;
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+            font-weight: 300;
+        }
+
+        .philosophy-text-content .btn {
+            margin-top: 1rem;
+        }
+
+        /* PORTAFOLIO */
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-bottom: clamp(3rem, 6vw, 4.5rem);
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.7rem 1.6rem;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: rgba(197, 168, 128, 0.05);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+            gap: clamp(1.8rem, 4vw, 2.5rem);
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s var(--ease-premium), transform 1s var(--ease-premium);
+        }
+
+        .reveal.active .portfolio-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Delays en grid de portafolio para efecto cascada */
+        .reveal.active .portfolio-item:nth-child(1) { transition-delay: 0.1s; }
+        .reveal.active .portfolio-item:nth-child(2) { transition-delay: 0.2s; }
+        .reveal.active .portfolio-item:nth-child(3) { transition-delay: 0.3s; }
+        .reveal.active .portfolio-item:nth-child(4) { transition-delay: 0.4s; }
+        .reveal.active .portfolio-item:nth-child(5) { transition-delay: 0.5s; }
+        .reveal.active .portfolio-item:nth-child(6) { transition-delay: 0.6s; }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            transition: transform 1.2s var(--ease-premium);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(11, 15, 23, 0.95) 15%, rgba(11, 15, 23, 0.2));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: clamp(1.5rem, 5vw, 2.5rem);
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.6s var(--ease-premium), transform 0.6s var(--ease-premium);
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.06);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .project-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.4rem, 3vw, 1.8rem);
+            font-weight: 400;
+            margin-bottom: 1.2rem;
+        }
+
+        .project-link {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .project-link svg {
+            transition: transform 0.3s var(--ease-premium);
+        }
+
+        .project-link:hover svg {
+            transform: translateX(5px);
+        }
+
+        /* EXPERIENCIA MULTIMEDIA */
+        .video-section {
+            background: linear-gradient(rgba(11, 15, 23, 0.75), rgba(11, 15, 23, 0.75)), 
+                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            padding: clamp(5rem, 10vw, 8rem) 0;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Botón de reproducción con efecto de pulsación suave */
+        .play-btn {
+            width: clamp(60px, 10vw, 80px);
+            height: clamp(60px, 10vw, 80px);
+            background-color: var(--primary);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.4s var(--ease-premium), background-color 0.4s;
+            box-shadow: 0 10px 30px rgba(197, 168, 128, 0.3);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            background-color: var(--primary-light);
+        }
+
+        /* MODAL DE VIDEO */
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(11, 15, 23, 0.96);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s var(--ease-premium);
+            padding: 1.5rem;
+        }
+
+        .video-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 900px;
+            aspect-ratio: 16/9;
+            background: #000;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.5s var(--ease-premium);
+        }
+
+        .video-modal.active .video-container {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -45px;
+            right: 0;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 0.5rem;
+        }
+
+        /* TESTIMONIOS (SLIDER DINÁMICO) */
+        .testimonials {
+            background-color: var(--bg-card);
+            overflow: hidden;
+        }
+
+        .testimonial-slider {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            min-height: 280px;
+        }
+
+        .testimonial-slide {
+            position: absolute;
+            width: 100%;
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s var(--ease-premium), transform 0.8s var(--ease-premium);
+            pointer-events: none;
+        }
+
+        .testimonial-slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+            position: relative;
+        }
+
+        .testimonial-text {
+            font-family: var(--font-serif);
+            font-size: clamp(1.4rem, 3.5vw, 1.85rem);
+            line-height: 1.5;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+        }
+
+        .author-img {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+        }
+
+        .author-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .author-info p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 3rem;
+        }
+
+        .slider-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        /* SECCIÓN CONTACTO */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+            gap: clamp(3rem, 6vw, 5rem);
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 3rem;
+        }
+
+        .contact-info-list {
+            margin: 1.5rem 0;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info-icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--primary);
+        }
+
+        .contact-info-text h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+
+        .contact-info-text p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* Formulario */
+        .contact-form {
+            background-color: var(--bg-card);
+            padding: clamp(2rem, 5vw, 3.5rem);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 2.2rem;
+        }
+
+        .form-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.8rem 0;
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+            border-radius: 0;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-label {
+            position: absolute;
+            left: 0;
+            top: 0.8rem;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+            pointer-events: none;
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        .form-input:focus ~ .form-label,
+        .form-input:not(:placeholder-shown) ~ .form-label {
+            top: -1.2rem;
+            font-size: 0.75rem;
+            color: var(--primary);
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .form-message-state {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .form-message-state.success {
+            color: var(--accent);
+            display: block;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #06090f;
+            border-top: 1px solid var(--border-color);
+            padding: clamp(4rem, 6vw, 6rem) 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1.6fr repeat(3, 1fr);
+            }
+        }
+
+        .footer-about p {
+            color: var(--text-muted);
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .footer-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            transition: var(--transition-smooth);
+            font-weight: 300;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 4px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.85rem;
+        }
+
+        .social-btn {
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+
+        /* ADAPTACIÓN MÓVIL ESPECÍFICA */
+        @media (max-width: 991px) {
+            .philosophy-image-container {
+                order: 2;
+                margin-top: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .philosophy-image-container::before {
+                display: none;
+            }
+
+            .burger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 360px;
+                height: 100vh;
+                background-color: var(--bg-dark);
+                border-left: 1px solid var(--border-color);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2.8rem;
+                transition: var(--transition-smooth);
+                z-index: 105;
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.6);
+                overflow-y: auto;
+                padding: 3.5rem 2rem;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .burger.toggle .line1 {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+            .burger.toggle .line2 {
+                opacity: 0;
+            }
+            .burger.toggle .line3 {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                gap: 1rem;
+            }
+            .btn {
+                width: 100%;
+            }
+            .contact-form {
+                padding: 2rem 1.5rem;
+            }
+            .video-container {
+                width: 100%;
+            }
+            .close-modal {
+                top: -35px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <header id="header">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">AETHERA<span>.</span></a>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                    <li><a href="#filosofia" class="nav-link">Filosofía</a></li>
+                    <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+                    <li><a href="#experiencia" class="nav-link">Experiencia</a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+            <button class="burger" id="burger" aria-label="Abrir Menú">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <h1 class="hero-title">Espacios del mañana, diseñados en armonía con la <span>naturaleza</span></h1>
+            <p class="hero-text">Creamos hitos arquitectónicos que redefinen la relación entre la tecnología humana, la estética de vanguardia y el equilibrio ecológico global.</p>
+            <div class="hero-buttons">
+                <a href="#proyectos" class="btn btn-primary">Ver Portafolio</a>
+                <a href="#contacto" class="btn btn-secondary">Consúltanos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN MÉTRICAS -->
+    <section class="metrics">
+        <div class="container metrics-grid">
+            <div class="metric-item">
+                <h3 data-target="15">0</h3>
+                <p>Años de Experiencia</p>
+            </div>
+            <div class="metric-item">
+                <h3 data-target="120">0</h3>
+                <p>Proyectos Ejecutados</p>
+            </div>
+            <div class="metric-item">
+                <h3 data-target="100">0</h3>
+                <p>% Sostenibilidad Certificada</p>
+            </div>
+            <div class="metric-item">
+                <h3 data-target="24">0</h3>
+                <p>Premios de Diseño</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILOSOFÍA -->
+    <section id="filosofia" class="section-padding container reveal">
+        <div class="philosophy-grid">
+            <div class="philosophy-text-content">
+                <span class="subtitle reveal-child">Nuestra Filosofía</span>
+                <h2 class="section-title reveal-child">El diseño <span>biofílico</span> como el nuevo estándar global</h2>
+                <p class="reveal-child">Creemos que la arquitectura debe actuar como una extensión del propio ecosistema circundante. No se trata solo de construir de manera sostenible, sino de crear estructuras que limpien activamente su entorno, generen recursos y mejoren la calidad de vida de las comunidades.</p>
+                <p class="reveal-child">Nuestras técnicas integran flujos térmicos naturales pasivos, recolección avanzada de aguas y cubiertas vegetales inteligentes de alto rendimiento biológico.</p>
+                <div class="reveal-child">
+                    <a href="#contacto" class="btn btn-primary">Saber Más</a>
+                </div>
+            </div>
+            <div class="philosophy-image-container">
+                <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=80" alt="Detalle arquitectónico moderno" class="philosophy-img" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTAFOLIO / PROYECTOS -->
+    <section id="proyectos" class="section-padding container reveal">
+        <div style="text-align: center; margin-bottom: 3.5rem;">
+            <span class="subtitle reveal-child">Portafolio Seleccionado</span>
+            <h2 class="section-title reveal-child">Obras que marcan un <span>hito</span></h2>
+        </div>
+
+        <!-- Filtros -->
+        <div class="portfolio-filters reveal-child">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="residencial">Residenciales</button>
+            <button class="filter-btn" data-filter="corporativo">Corporativos</button>
+            <button class="filter-btn" data-filter="paisaje">Espacios Públicos</button>
+        </div>
+
+        <!-- Grilla de Proyectos -->
+        <div class="portfolio-grid">
+            <!-- Proyecto 1 -->
+            <div class="portfolio-item" data-category="residencial">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" alt="Residencias Oasis" class="portfolio-img" loading="lazy">
+                <div class="portfolio-overlay">
+                    <span class="project-category">Residencial</span>
+                    <h3 class="project-title">Oasis Vertical</h3>
+                    <a href="#contacto" class="project-link">
+                        Ver Detalles 
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Proyecto 2 -->
+            <div class="portfolio-item" data-category="corporativo">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Torre Helix" class="portfolio-img" loading="lazy">
+                <div class="portfolio-overlay">
+                    <span class="project-category">Corporativo</span>
+                    <h3 class="project-title">Torre Helix</h3>
+                    <a href="#contacto" class="project-link">
+                        Ver Detalles 
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Proyecto 3 -->
+            <div class="portfolio-item" data-category="paisaje">
+                <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=600&q=80" alt="Parque Lineal" class="portfolio-img" loading="lazy">
+                <div class="portfolio-overlay">
+                    <span class="project-category">Espacios Públicos</span>
+                    <h3 class="project-title">Parque Lineal Canopy</h3>
+                    <a href="#contacto" class="project-link">
+                        Ver Detalles 
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Proyecto 4 -->
+            <div class="portfolio-item" data-category="residencial">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80" alt="Villa Atrium" class="portfolio-img" loading="lazy">
+                <div class="portfolio-overlay">
+                    <span class="project-category">Residencial</span>
+                    <h3 class="project-title">Villa Atrium</h3>
+                    <a href="#contacto" class="project-link">
+                        Ver Detalles 
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Proyecto 5 -->
+            <div class="portfolio-item" data-category="corporativo">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="Campus Fluido" class="portfolio-img" loading="lazy">
+                <div class="portfolio-overlay">
+                    <span class="project-category">Corporativo</span>
+                    <h3 class="project-title">Campus Fluido</h3>
+                    <a href="#contacto" class="project-link">
+                        Ver Detalles 
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Proyecto 6 -->
+            <div class="portfolio-item" data-category="paisaje">
+                <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=600&q=80" alt="Invernadero Bioma" class="portfolio-img" loading="lazy">
+                <div class="portfolio-overlay">
+                    <span class="project-category">Espacios Públicos</span>
+                    <h3 class="project-title">Invernadero Bioma</h3>
+                    <a href="#contacto" class="project-link">
+                        Ver Detalles 
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCIA INTERACTIVA -->
+    <section id="experiencia" class="video-section">
+        <div class="container" style="z-index: 2; position: relative;">
+            <div class="play-btn" id="openVideoBtn" aria-label="Reproducir video de presentación">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="#0b0f17"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <span class="subtitle" style="color: var(--primary);">Ver la Experiencia</span>
+            <h2 class="section-title" style="margin-bottom: 2rem;">Vientos de cambio en la <span>arquitectura</span></h2>
+            <p style="max-width: 600px; margin: 0 auto; color: #d1d5db; font-weight: 300;">Un breve recorrido conceptual por los métodos constructivos inteligentes y las plantas modulares que estamos implementando actualmente.</p>
+        </div>
+    </section>
+
+    <!-- MODAL DE VIDEO -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-container">
+            <button class="close-modal" id="closeVideoBtn">Cerrar [X]</button>
+            <video id="promoVideo" controls width="100%">
+                <source src="https://player.vimeo.com/external/371433846.sd.mp4?s=236da2f3c054e0f06f7df20b9e83ecf0eb5e88e8&profile_id=164&oauth2_token_id=57447761" type="video/mp4">
+                Tu navegador no soporta reproducción de videos.
+            </video>
+        </div>
+    </div>
+
+    <!-- TESTIMONIALES (SLIDER) -->
+    <section class="section-padding testimonials reveal">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <span class="subtitle reveal-child">Opiniones</span>
+                <h2 class="section-title reveal-child">La voz de nuestros <span>socios</span></h2>
+            </div>
+
+            <div class="testimonial-slider reveal-child">
+                <!-- Slide 1 -->
+                <div class="testimonial-slide active">
+                    <p class="testimonial-text">"Aethera transformó por completo nuestra visión corporativa. El nuevo edificio no solo redujo nuestros costos operativos en un 40%, sino que generó un entorno laboral excepcionalmente estimulante."</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Retrato Cliente" class="author-img">
+                        <div class="author-info">
+                            <h4>Alejandro Werner</h4>
+                            <p>Director General, Innova Holding</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="testimonial-slide">
+                    <p class="testimonial-text">"El enfoque biofílico y la atención al microclima interior que demostró el equipo técnico resolvieron de raíz los problemas ambientales que planteaba nuestra compleja parcela urbana."</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Retrato Cliente" class="author-img">
+                        <div class="author-info">
+                            <h4>Elena Rostova</h4>
+                            <p>Planificadora Urbana Principal, Smart City Lab</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="testimonial-slide">
+                    <p class="testimonial-text">"Llevar adelante un proyecto de impacto ambiental cero no es fácil en las condiciones actuales del mercado. Aethera tiene la experiencia empírica para hacerlo viable económicamente."</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Retrato Cliente" class="author-img">
+                        <div class="author-info">
+                            <h4>Marcos Benítez</h4>
+                            <p>Fundador de Green Spaces Group</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles del Slider -->
+            <div class="slider-controls reveal-child">
+                <button class="slider-btn" id="prevSlide" aria-label="Diapositiva anterior">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                </button>
+                <button class="slider-btn" id="nextSlide" aria-label="Diapositiva siguiente">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section-padding container reveal">
+        <div class="contact-grid">
+            <div class="contact-details">
+                <div>
+                    <span class="subtitle reveal-child">Conectemos</span>
+                    <h2 class="section-title reveal-child">Comencemos un nuevo <span>legado</span></h2>
+                    <p class="reveal-child" style="color: var(--text-muted); font-weight: 300;">Estamos disponibles para consultas de proyectos integrales, planificación maestra o modelado térmico sostenible a nivel internacional.</p>
+                </div>
+
+                <div class="contact-info-list">
+                    <div class="contact-info-item reveal-child">
+                        <div class="contact-info-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        </div>
+                        <div class="contact-info-text">
+                            <h4>Sede Central</h4>
+                            <p>Calle Paseo de la Reforma 505, CDMX, México</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item reveal-child">
+                        <div class="contact-info-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                        <div class="contact-info-text">
+                            <h4>Correo</h4>
+                            <p>contacto@aetherastudio.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item reveal-child">
+                        <div class="contact-info-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="1.01" y2="18"></line></svg>
+                        </div>
+                        <div class="contact-info-text">
+                            <h4>Teléfono</h4>
+                            <p>+52 55 5280 8000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario Interactible -->
+            <form class="contact-form" id="mainContactForm">
+                <div class="form-group">
+                    <input type="text" id="formName" class="form-input" placeholder=" " required>
+                    <label for="formName" class="form-label">Nombre Completo</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="email" id="formEmail" class="form-input" placeholder=" " required>
+                    <label for="formEmail" class="form-label">Correo Electrónico</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="formPhone" class="form-input" placeholder=" ">
+                    <label for="formPhone" class="form-label">Teléfono (Opcional)</label>
+                </div>
+
+                <div class="form-group">
+                    <textarea id="formMessage" class="form-input" rows="4" placeholder=" " required style="resize: none;"></textarea>
+                    <label for="formMessage" class="form-label">Descríbenos tu Proyecto</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Consulta</button>
+                <div class="form-message-state" id="formFeedback">Su mensaje ha sido enviado con éxito. Nos comunicaremos en las próximas 24 horas.</div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <a href="#" class="logo">AETHERA<span>.</span></a>
+                <p>Estudio de planificación de entornos urbanos y arquitectura avanzada bioclimática.</p>
+                <div class="social-links">
+                    <a href="#" class="social-btn" aria-label="Instagram">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="#" class="social-btn" aria-label="LinkedIn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    </a>
+                    <a href="#" class="social-btn" aria-label="Facebook">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-title">Explorar</h3>
+                <ul class="footer-links">
+                    <li><a href="#filosofia">Filosofía</a></li>
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#experiencia">Vídeo Demostración</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="footer-title">Estudio</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Equipo Técnico</a></li>
+                    <li><a href="#">Sostenibilidad</a></li>
+                    <li><a href="#">Carreras</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="footer-title">Contacto</h3>
+                <ul class="footer-links" style="color: var(--text-muted);">
+                    <li>Lunes a Viernes</li>
+                    <li>9:00 AM - 6:00 PM</li>
+                    <li style="margin-top: 1rem;"><a href="#contacto" style="color: var(--primary);">Agendar Cita</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; 2026 AETHERA Studio. Todos los derechos reservados.</p>
+            <p>Diseño Web Responsivo.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACCIONES (JAVASCRIPT) -->
+    <script>
+        // --- 1. HEADER CONTROL AL HACER SCROLL ---
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }, { passive: true });
+
+        // --- 2. MENU LATERAL MÓVIL (DRAWER) ---
+        const burger = document.getElementById('burger');
+        const navMenu = document.getElementById('navMenu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        burger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            burger.classList.toggle('toggle');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                burger.classList.remove('toggle');
+            });
+        });
+
+        // --- 3. DETECTAR SECCIÓN ACTIVA EN MENU ---
+        const sections = document.querySelectorAll('section');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.pageYOffset >= (sectionTop - 250)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        }, { passive: true });
+
+        // --- 4. CONTADORES DINÁMICOS ---
+        const metricsSection = document.querySelector('.metrics');
+        const metricsNumbers = document.querySelectorAll('.metric-item h3');
+        let animatedMetrics = false;
+
+        const animateNumbers = () => {
+            metricsNumbers.forEach(num => {
+                const target = parseInt(num.getAttribute('data-target'), 10);
+                let count = 0;
+                const speed = target / 50;
+
+                const updateCount = () => {
+                    count += speed;
+                    if (count < target) {
+                        num.innerText = Math.floor(count);
+                        setTimeout(updateCount, 25);
+                    } else {
+                        num.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // --- 5. ANIMACIONES AL DESPLAZAR (REVEAL) ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            root: null,
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Observador de Métricas
+        const metricsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !animatedMetrics) {
+                    animateNumbers();
+                    animatedMetrics = true;
+                }
+            });
+        }, { threshold: 0.3 });
+
+        metricsObserver.observe(metricsSection);
+
+        // --- 6. FILTRO DEL PORTAFOLIO ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    if (filterValue === 'all' || itemCategory === filterValue) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1) translateY(0)';
+                        }, 50);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.95) translateY(10px)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 400);
+                    }
+                });
+            });
+        });
+
+        // --- 7. MODAL DE VIDEO ---
+        const openVideoBtn = document.getElementById('openVideoBtn');
+        const closeVideoBtn = document.getElementById('closeVideoBtn');
+        const videoModal = document.getElementById('videoModal');
+        const promoVideo = document.getElementById('promoVideo');
+
+        openVideoBtn.addEventListener('click', () => {
+            videoModal.classList.add('active');
+            promoVideo.play();
+        });
+
+        const closeModalFunc = () => {
+            videoModal.classList.remove('active');
+            promoVideo.pause();
+            promoVideo.currentTime = 0;
+        };
+
+        closeVideoBtn.addEventListener('click', closeModalFunc);
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                closeModalFunc();
+            }
+        });
+
+        // --- 8. CARRUSEL DE TESTIMONIOS (SLIDER) ---
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        let currentSlide = 0;
+
+        const showSlide = (index) => {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        };
+
+        nextBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        });
+
+        let autoSlideInterval = setInterval(() => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }, 8500);
+
+        const resetInterval = () => {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(() => {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }, 8500);
+        };
+
+        prevBtn.addEventListener('click', resetInterval);
+        nextBtn.addEventListener('click', resetInterval);
+
+        // --- 9. FORMULARIO DE CONTACTO ---
+        const contactForm = document.getElementById('mainContactForm');
+        const formFeedback = document.getElementById('formFeedback');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            setTimeout(() => {
+                formFeedback.classList.add('success');
+                contactForm.reset();
+                setTimeout(() => {
+                    formFeedback.classList.remove('success');
+                }, 5000);
+            }, 800);
+        });
+    </script>
+</body>
+</html>
